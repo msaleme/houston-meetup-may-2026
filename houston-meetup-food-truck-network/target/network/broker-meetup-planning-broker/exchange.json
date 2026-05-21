@@ -1,0 +1,8 @@
+{
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "assetId": "broker-meetup-planning-broker",
+  "version": "1.0.0",
+  "dependencies": [
+    "components.houston-meetup-food-truck-network.muleApplications.houston-meetup-food-truck-network-mule-application"
+  ]
+}

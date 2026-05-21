@@ -1,0 +1,18 @@
+{
+  "assetId": "budget-check-agent",
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "version": "1.0.0",
+  "description": "",
+  "tags": [],
+  "name": "Budget Check Agent",
+  "type": "agent",
+  "dependencies": [],
+  "externalInstances": [],
+  "metadata": {
+    "properties": {
+      "protocol": "a2a",
+      "platform": "cloudhub2",
+      "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "openai-gpt4o-mini-connection",
+  "type": "llm",
+  "asset": {
+    "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+    "assetId": "openai-gpt4o-mini",
+    "version": "1.0.0"
+  },
+  "label": "[LLM] openai-gpt4o-mini",
+  "tags": [
+    "egress"
+  ],
+  "upstreamUrl": "https://api.openai.com/v1/",
+  "endpointPath": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80/openai-gpt4o-mini/openai-gpt4o-mini-connection",
+  "metadata": {
+    "connectionId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80:openai-gpt4o-mini:openai-gpt4o-mini-connection",
+    "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0",
+    "protectionDirection": "egress"
+  },
+  "inboundPolicies": [
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "tracing",
+        "version": "1.1.1"
+      },
+      "configuration": {
+        "spanName": "[LLM] openai-gpt4o-mini",
+        "sampling": {
+          "client": 100,
+          "random": 100,
+          "overall": 100
+        },
+        "labels": [
+          {
+            "type": "literal",
+            "name": "mulesoft.api.instance.id",
+            "defaultValue": "${houston-meetup-food-truck-network.connections.openai-gpt4o-mini-connection.id}"
+          },
+          {
+            "type": "literal",
+            "name": "mulesoft.api.type",
+            "defaultValue": "llm"
+          }
+        ]
+      }
+    },
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "agent-connection-telemetry",
+        "version": "1.0.0"
+      },
+      "configuration": {
+        "sourceAgentId": "#[attributes.headers['x-anypoint-api-instance-id']]"
+      }
+    }
+  ],
+  "outboundPolicies": [
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "openai-transcoding-policy",
+        "version": "1.0.2"
+      },
+      "configuration": {
+        "apiKey": "${openai.apiKey}",
+        "timeout": 600000
+      }
+    }
+  ]
+}

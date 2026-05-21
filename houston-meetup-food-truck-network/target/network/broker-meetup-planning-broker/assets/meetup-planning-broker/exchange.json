@@ -1,0 +1,21 @@
+{
+  "assetId": "meetup-planning-broker",
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "version": "1.0.0",
+  "description": "",
+  "tags": [
+    "broker"
+  ],
+  "name": "Meetup Planning Broker",
+  "type": "agent",
+  "dependencies": [],
+  "externalInstances": [],
+  "metadata": {
+    "properties": {
+      "protocol": "a2a",
+      "platform": "mulesoft",
+      "kind": "broker",
+      "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "assetId": "houston-meetup-food-truck-network",
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "version": "1.0.0",
+  "description": "",
+  "tags": [
+    "meetup",
+    "food-truck",
+    "houston",
+    "agent-network",
+    "a2a"
+  ],
+  "name": "Houston Meetup Food Truck Rescue Agent Network",
+  "type": "agent-network",
+  "main": "agent-network.yaml",
+  "dependencies": [],
+  "externalInstances": [],
+  "metadata": {
+    "properties": {}
+  }
+}

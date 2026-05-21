@@ -1,0 +1,44 @@
+{
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "assetId": "houston-meetup-food-truck-network",
+  "version": "1.0.0",
+  "metadata": {
+    "variables": {
+      "ingressgw.url": {
+        "id": "ingressgw.url",
+        "description": "Ingress Gateway base URL for the broker endpoint",
+        "secret": false
+      },
+      "openai.apiKey": {
+        "id": "openai.apiKey",
+        "description": "OpenAI API key for gpt-4o-mini LLM provider",
+        "secret": true
+      },
+      "venuePolicyAgent.url": {
+        "id": "venuePolicyAgent.url",
+        "description": "A2A endpoint URL for the Venue Policy Agent",
+        "secret": false
+      },
+      "attendeePreferenceAgent.url": {
+        "id": "attendeePreferenceAgent.url",
+        "description": "A2A endpoint URL for the Attendee Preference Agent",
+        "secret": false
+      },
+      "foodOptionsAgent.url": {
+        "id": "foodOptionsAgent.url",
+        "description": "A2A endpoint URL for the Food Options Agent",
+        "secret": false
+      },
+      "budgetCheckAgent.url": {
+        "id": "budgetCheckAgent.url",
+        "description": "A2A endpoint URL for the Budget Check Agent",
+        "secret": false
+      },
+      "recommendationAgent.url": {
+        "id": "recommendationAgent.url",
+        "description": "A2A endpoint URL for the Recommendation Agent",
+        "secret": false
+      }
+    }
+  }
+}

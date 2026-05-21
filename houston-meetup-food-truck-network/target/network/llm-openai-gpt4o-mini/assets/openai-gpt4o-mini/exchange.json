@@ -1,0 +1,17 @@
+{
+  "assetId": "openai-gpt4o-mini",
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "version": "1.0.0",
+  "description": "OpenAI LLM provider using gpt-4o-mini for broker reasoning.",
+  "tags": [],
+  "name": "OpenAI GPT-4o Mini",
+  "type": "llm",
+  "dependencies": [],
+  "externalInstances": [],
+  "metadata": {
+    "properties": {
+      "platform": "openai",
+      "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "main": "agent-network.yaml",
+  "name": "houston-meetup-food-truck-network",
+  "classifier": "agent-network",
+  "organizationId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "descriptorVersion": "1.0.0",
+  "tags": [
+    "meetup",
+    "food-truck",
+    "houston",
+    "agent-network",
+    "a2a"
+  ],
+  "metadata": {
+    "variables": {
+      "ingressgw": {
+        "url": {
+          "description": "Ingress Gateway base URL for the broker endpoint",
+          "default": "",
+          "secret": false
+        }
+      },
+      "openai": {
+        "apiKey": {
+          "description": "OpenAI API key for gpt-4o-mini LLM provider",
+          "default": "",
+          "secret": true
+        }
+      },
+      "venuePolicyAgent": {
+        "url": {
+          "description": "A2A endpoint URL for the Venue Policy Agent",
+          "default": "",
+          "secret": false
+        }
+      },
+      "attendeePreferenceAgent": {
+        "url": {
+          "description": "A2A endpoint URL for the Attendee Preference Agent",
+          "default": "",
+          "secret": false
+        }
+      },
+      "foodOptionsAgent": {
+        "url": {
+          "description": "A2A endpoint URL for the Food Options Agent",
+          "default": "",
+          "secret": false
+        }
+      },
+      "budgetCheckAgent": {
+        "url": {
+          "description": "A2A endpoint URL for the Budget Check Agent",
+          "default": "",
+          "secret": false
+        }
+      },
+      "recommendationAgent": {
+        "url": {
+          "description": "A2A endpoint URL for the Recommendation Agent",
+          "default": "",
+          "secret": false
+        }
+      }
+    }
+  },
+  "dependencies": [],
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "assetId": "houston-meetup-food-truck-network",
+  "version": "1.0.0"
+}

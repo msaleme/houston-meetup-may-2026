@@ -1,0 +1,21 @@
+{
+  "assetId": "houston-meetup-food-truck-network-mule-application",
+  "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+  "version": "1.0.0",
+  "description": "",
+  "tags": [
+    "meetup",
+    "food-truck",
+    "houston",
+    "agent-network",
+    "a2a"
+  ],
+  "name": "houston-meetup-food-truck-network-mule-application",
+  "type": "app",
+  "main": "mule-application.jar",
+  "dependencies": [],
+  "externalInstances": [],
+  "metadata": {
+    "properties": {}
+  }
+}

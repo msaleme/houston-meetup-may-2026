@@ -1,0 +1,61 @@
+{
+  "protocol": "a2a",
+  "platform": "mulesoft",
+  "kind": "broker",
+  "name": "Meetup Planning Broker",
+  "ref": {
+    "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+    "assetId": "meetup-planning-broker",
+    "version": "1.0.0"
+  },
+  "connections": [
+    {
+      "kind": "agent",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "venue-policy-agent",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "kind": "agent",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "attendee-preference-agent",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "kind": "agent",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "food-options-agent",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "kind": "agent",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "budget-check-agent",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "kind": "agent",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "recommendation-agent",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "kind": "llm",
+      "ref": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "openai-gpt4o-mini",
+        "version": "1.0.0"
+      }
+    }
+  ]
+}

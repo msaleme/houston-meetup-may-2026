@@ -1,0 +1,146 @@
+schemaVersion: 1.0.0
+label: Houston Meetup Food Truck Rescue Agent Network
+
+brokers:
+    meetup-planning-broker:
+        card:
+            protocolVersion: 0.3.0
+            name: Meetup Planning Broker
+            description: Coordinates five agents to produce a Houston meetup food truck recommendation that satisfies venue rules, dietary needs, and a $1,200 budget.
+            url: ${ingressgw.url}/meetup-planning-broker
+            capabilities:
+                pushNotifications: true
+            version: 1.0.0
+            securitySchemes: {}
+            defaultInputModes:
+                - text/plain
+                - application/json
+            defaultOutputModes:
+                - text/plain
+                - application/json
+            skills:
+                - id: food-truck-rescue
+                  name: Food Truck Rescue Planner
+                  description: Recommends food truck options for a Houston meetup by coordinating venue policy, dietary preferences, budget constraints, and available food categories.
+                  examples:
+                      - "We have 60 attendees at Midtown Arts Center. Budget is $1,200. Several attendees are vegan or gluten-free. What food trucks should we book?"
+                      - "Plan food for our Houston tech meetup at Buffalo Bayou Park. 45 people, $1,200 budget."
+                  inputModes:
+                      - text/plain
+                      - application/json
+                  outputModes:
+                      - text/plain
+                      - application/json
+                  tags:
+                      - food-planning
+                      - meetup
+                      - houston
+                      - budget
+        spec:
+            llm:
+                ref:
+                    name: openai-gpt4o-mini
+                configuration:
+                    model: gpt-4o-mini
+            instructions:
+                - "You are the Meetup Planning Broker for the Houston Food Truck Rescue network. Coordinate five agents in strict sequence: Step 1 - venue-policy-agent checks venue constraints (open flames, parking, permits). Step 2 - attendee-preference-agent collects dietary needs (vegan, gluten-free, halal, nut allergies). Step 3 - food-options-agent proposes 2-3 Houston food truck categories matching constraints. Step 4 - budget-check-agent validates the plan against the $1,200 budget at ~$20 per person. Step 5 - recommendation-agent assembles the final output. Always return the final response in this exact format: 1. Recommended Plan 2. Why It Fits the Venue 3. Why It Fits the Budget 4. How Dietary Needs Were Handled 5. Agent Network Trace Summary"
+            links:
+                - agent:
+                      ref:
+                          name: venue-policy-agent
+                - agent:
+                      ref:
+                          name: attendee-preference-agent
+                - agent:
+                      ref:
+                          name: food-options-agent
+                - agent:
+                      ref:
+                          name: budget-check-agent
+                - agent:
+                      ref:
+                          name: recommendation-agent
+
+agents:
+    venue-policy-agent:
+        label: Venue Policy Agent
+        metadata:
+            protocol: a2a
+            platform: CloudHub2
+
+    attendee-preference-agent:
+        label: Attendee Preference Agent
+        metadata:
+            protocol: a2a
+            platform: CloudHub2
+
+    food-options-agent:
+        label: Food Options Agent
+        metadata:
+            protocol: a2a
+            platform: CloudHub2
+
+    budget-check-agent:
+        label: Budget Check Agent
+        metadata:
+            protocol: a2a
+            platform: CloudHub2
+
+    recommendation-agent:
+        label: Recommendation Agent
+        metadata:
+            protocol: a2a
+            platform: CloudHub2
+
+llmProviders:
+    openai-gpt4o-mini:
+        label: OpenAI GPT-4o Mini
+        description: OpenAI LLM provider using gpt-4o-mini for broker reasoning.
+        metadata:
+            platform: OpenAI
+
+connections:
+    venue-policy-agent-connection:
+        kind: agent
+        ref:
+            name: venue-policy-agent
+        spec:
+            url: ${venuePolicyAgent.url}
+
+    attendee-preference-agent-connection:
+        kind: agent
+        ref:
+            name: attendee-preference-agent
+        spec:
+            url: ${attendeePreferenceAgent.url}
+
+    food-options-agent-connection:
+        kind: agent
+        ref:
+            name: food-options-agent
+        spec:
+            url: ${foodOptionsAgent.url}
+
+    budget-check-agent-connection:
+        kind: agent
+        ref:
+            name: budget-check-agent
+        spec:
+            url: ${budgetCheckAgent.url}
+
+    recommendation-agent-connection:
+        kind: agent
+        ref:
+            name: recommendation-agent
+        spec:
+            url: ${recommendationAgent.url}
+
+    openai-gpt4o-mini-connection:
+        kind: llm
+        ref:
+            name: openai-gpt4o-mini
+        spec:
+            url: https://api.openai.com/v1/
+            configuration:
+                apiKey: ${openai.apiKey}
+                timeout: 600000

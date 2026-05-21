@@ -1,0 +1,97 @@
+{
+  "id": "houston-meetup-food-truck-network-mule-application",
+  "asset": {
+    "assetId": "houston-meetup-food-truck-network",
+    "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+    "version": "1.0.0"
+  },
+  "variables": {
+    "recommendationAgent.url": {
+      "description": "A2A endpoint URL for the Recommendation Agent",
+      "default": "",
+      "secret": false
+    },
+    "budgetCheckAgent.url": {
+      "description": "A2A endpoint URL for the Budget Check Agent",
+      "default": "",
+      "secret": false
+    },
+    "foodOptionsAgent.url": {
+      "description": "A2A endpoint URL for the Food Options Agent",
+      "default": "",
+      "secret": false
+    },
+    "attendeePreferenceAgent.url": {
+      "description": "A2A endpoint URL for the Attendee Preference Agent",
+      "default": "",
+      "secret": false
+    },
+    "venuePolicyAgent.url": {
+      "description": "A2A endpoint URL for the Venue Policy Agent",
+      "default": "",
+      "secret": false
+    },
+    "openai.apiKey": {
+      "description": "OpenAI API key for gpt-4o-mini LLM provider",
+      "default": "",
+      "secret": true
+    },
+    "ingressgw.url": {
+      "description": "Ingress Gateway base URL for the broker endpoint",
+      "default": "",
+      "secret": false
+    }
+  },
+  "muleVersion": "4.9.7",
+  "connections": [
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "venue-policy-agent",
+        "version": "1.0.0"
+      },
+      "type": "a2a"
+    },
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "attendee-preference-agent",
+        "version": "1.0.0"
+      },
+      "type": "a2a"
+    },
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "food-options-agent",
+        "version": "1.0.0"
+      },
+      "type": "a2a"
+    },
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "budget-check-agent",
+        "version": "1.0.0"
+      },
+      "type": "a2a"
+    },
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "recommendation-agent",
+        "version": "1.0.0"
+      },
+      "type": "a2a"
+    },
+    {
+      "asset": {
+        "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+        "assetId": "openai-gpt4o-mini",
+        "version": "1.0.0"
+      },
+      "type": "llm"
+    }
+  ],
+  "tracingEnabled": true
+}

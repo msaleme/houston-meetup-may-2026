@@ -1,0 +1,70 @@
+{
+  "id": "meetup-planning-broker",
+  "type": "a2a",
+  "asset": "meetup-planning-broker",
+  "label": "[Broker] meetup-planning-broker",
+  "description": "Coordinates five agents to produce a Houston meetup food truck recommendation that satisfies venue rules, dietary needs, and a $1,200 budget.",
+  "inboundPolicies": [
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "a-two-a-agent-card",
+        "version": "1.0.1"
+      },
+      "configuration": {
+        "cardPath": "/.well-known/agent-card.json"
+      }
+    },
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "tracing",
+        "version": "1.1.1"
+      },
+      "configuration": {
+        "spanName": "[Agent] meetup-planning-broker",
+        "sampling": {
+          "client": 100,
+          "random": 100,
+          "overall": 100
+        },
+        "labels": [
+          {
+            "type": "literal",
+            "name": "mulesoft.api.instance.id",
+            "defaultValue": "${broker-meetup-planning-broker.apiInstances.meetup-planning-broker.id}"
+          },
+          {
+            "type": "literal",
+            "name": "mulesoft.api.type",
+            "defaultValue": "a2a"
+          }
+        ]
+      }
+    },
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "header-injection",
+        "version": "1.3.2"
+      },
+      "configuration": {
+        "inboundHeaders": [
+          {
+            "key": "x-anypoint-api-instance-id",
+            "value": "${broker-meetup-planning-broker.apiInstances.meetup-planning-broker.id}"
+          }
+        ],
+        "outboundHeaders": []
+      }
+    }
+  ],
+  "outboundPolicies": [],
+  "path": "meetup-planning-broker",
+  "upstreamUrl": "${components.houston-meetup-food-truck-network.muleApplications.houston-meetup-food-truck-network-mule-application.url}/meetup-planning-broker",
+  "metadata": {
+    "connectionId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network",
+    "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0",
+    "protectionDirection": "ingress"
+  }
+}

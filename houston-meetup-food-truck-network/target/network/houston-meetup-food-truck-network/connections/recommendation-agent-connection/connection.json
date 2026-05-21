@@ -1,0 +1,70 @@
+{
+  "id": "recommendation-agent-connection",
+  "type": "a2a",
+  "asset": {
+    "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+    "assetId": "recommendation-agent",
+    "version": "1.0.0"
+  },
+  "label": "[Agent] recommendation-agent",
+  "tags": [
+    "egress"
+  ],
+  "upstreamUrl": "${recommendationAgent.url}",
+  "endpointPath": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80/recommendation-agent/recommendation-agent-connection",
+  "metadata": {
+    "connectionId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80:recommendation-agent:recommendation-agent-connection",
+    "source": "urn:gav:ffcd3f71-5bc6-4b00-b035-dceddd86fc80:houston-meetup-food-truck-network:1.0.0",
+    "protectionDirection": "egress"
+  },
+  "inboundPolicies": [
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "a-two-a-agent-card",
+        "version": "1.0.1"
+      },
+      "configuration": {
+        "cardPath": "/.well-known/agent-card.json"
+      }
+    },
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "agent-connection-telemetry",
+        "version": "1.0.0"
+      },
+      "configuration": {
+        "sourceAgentId": "#[attributes.headers['x-anypoint-api-instance-id']]"
+      }
+    },
+    {
+      "policyRef": {
+        "groupId": "68ef9520-24e9-4cf2-b2f5-620025690913",
+        "assetId": "tracing",
+        "version": "1.1.1"
+      },
+      "configuration": {
+        "spanName": "[Agent] recommendation-agent",
+        "sampling": {
+          "client": 100,
+          "random": 100,
+          "overall": 100
+        },
+        "labels": [
+          {
+            "type": "literal",
+            "name": "mulesoft.api.instance.id",
+            "defaultValue": "${houston-meetup-food-truck-network.connections.recommendation-agent-connection.id}"
+          },
+          {
+            "type": "literal",
+            "name": "mulesoft.api.type",
+            "defaultValue": "a2a"
+          }
+        ]
+      }
+    }
+  ],
+  "outboundPolicies": []
+}

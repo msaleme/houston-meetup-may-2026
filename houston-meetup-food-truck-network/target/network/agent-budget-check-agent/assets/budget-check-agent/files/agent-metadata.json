@@ -1,0 +1,12 @@
+{
+  "protocol": "a2a",
+  "platform": "cloudhub2",
+  "kind": "agent",
+  "name": "Budget Check Agent",
+  "ref": {
+    "groupId": "ffcd3f71-5bc6-4b00-b035-dceddd86fc80",
+    "assetId": "budget-check-agent",
+    "version": "1.0.0"
+  },
+  "connections": []
+}
